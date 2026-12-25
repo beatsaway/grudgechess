@@ -6,6 +6,8 @@ GRUDGE is a standalone 3D chess game against **Vex**, a rigged, animated human N
 
 ![GRUDGE gameplay](docs/grudge-gameplay.png)
 
+**Play online:** https://beatsaway.github.io/grudgechess/
+
 ## Start it
 
 **Double-click `run.bat`** in this folder. It starts the zero-dependency Node server on `http://127.0.0.1:8796/` and opens your browser. Keep the console window open while you play.
@@ -20,6 +22,20 @@ npm run serve      # server only
 Needs Node.js 20+ and a current browser with WebGL 2 and WebAssembly SIMD (current Chrome, Edge, Firefox or Safari). The page fetches **Three.js r188** (`three@0.188.0`) and the Manrope/DM Mono fonts from their CDNs, so the first load needs internet access for those. Vex's RGNM assets and the Alba voice are bundled locally in `public/` — no avatar download, no voice cloud, no API key.
 
 The first load warms the RGNM character rig and the local voice model, so the loading bar may take a few seconds before Play appears. After that, synthesis and animation are local and quick.
+
+### GitHub Pages
+
+The live URL above opens the game straight away — no tutorial/README screen and no extra path. GitHub Pages publishes this repository from the branch root, while the source app stays in `public/` (which `run.bat` serves locally). The repository-root `index.html` is a generated launcher that adds `<base href="./public/">`; every stylesheet, script, voice file and Vex asset then resolves under `/grudgechess/public/` while the address bar stays at `/grudgechess/`. `.nojekyll` keeps Pages serving the files unchanged.
+
+After editing `public/index.html`, regenerate the launcher and commit it:
+
+```powershell
+npm run build:pages
+```
+
+The RGNM worker URL in the bundled runtime is subpath-relative (`./assets/worker-DC9qWS4B.js`), so it works on project Pages such as `/grudgechess/`, not only at a domain root.
+
+**No Poe API is required.** Nothing in the published game calls Poe, OpenAI or any cloud model. Chess, the 150 short Vex lines, Piper Alba speech and Vex's lip-sync all run from files in this repository and in the browser. If the voice runtime cannot start, spoken lines still appear instantly as captions and the timing loop keeps Vex's mouth moving; if the RGNM character worker cannot start, the chess game and captions still work without the NPC. On GitHub Pages there is no local Node proxy at all — and none is needed.
 
 ## Vex, the NPC
 
@@ -114,6 +130,10 @@ grudge-chess/
   run.bat                 double-click local launcher (port 8796)
   server.mjs              loopback static server; CSP permits WASM + workers
   package.json            npm start / serve / test / test:browser
+  index.html              generated GitHub Pages root launcher (base → public/)
+  .nojekyll               publish static files raw on GitHub Pages
+  scripts/
+    build-pages.mjs       copies public/index.html + <base> into the root
   public/
     index.html            tiny audio-first UI; three@0.188.0 import map
     styles.css            sans-serif, icon-led responsive layouts

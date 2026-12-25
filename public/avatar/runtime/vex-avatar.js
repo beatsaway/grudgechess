@@ -27015,7 +27015,7 @@ n2 = class {
 	lib;
 	worker = new Worker(new URL(
 		/* @vite-ignore */
-		"/avatar/runtime/assets/worker-DC9qWS4B.js",
+		"./assets/worker-DC9qWS4B.js",
 		"" + import.meta.url
 	), { type: "module" });
 	pending = /* @__PURE__ */ new Map();

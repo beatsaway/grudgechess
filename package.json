@@ -7,6 +7,7 @@
   "scripts": {
     "start": "node server.mjs --open",
     "serve": "node server.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
     "test": "node tests/rules.test.mjs && node tests/ai.test.mjs && node tests/taunts.test.mjs",
     "test:browser": "node tests/browser.test.mjs"
   },
