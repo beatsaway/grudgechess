@@ -1,0 +1,16 @@
+{
+  "name": "grudge-chess",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "GRUDGE — audio-first Three.js r188 chess against Vex, a rigged animated NPC with lip-sync, a local chess AI, low-text UI and Piper Alba voice.",
+  "scripts": {
+    "start": "node server.mjs --open",
+    "serve": "node server.mjs",
+    "test": "node tests/rules.test.mjs && node tests/ai.test.mjs && node tests/taunts.test.mjs",
+    "test:browser": "node tests/browser.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

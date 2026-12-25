@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+.chrome-profile*/
+.chrome*.log
+.chrome.pid
+docs/_*
+tests/_*

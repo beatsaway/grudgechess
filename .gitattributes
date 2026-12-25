@@ -1,0 +1,13 @@
+* text=auto
+
+# Asset and generated runtime files must stay byte-for-byte identical.
+*.png binary
+*.jpg binary
+*.ico binary
+*.wasm binary
+*.onnx binary
+*.data binary
+*.pack binary
+public/avatar/runtime/** binary
+public/phonemize/** binary
+public/vendor/** binary
