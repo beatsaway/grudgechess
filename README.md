@@ -196,7 +196,7 @@ Responsive spot checks were also run at **1280×720, 1024×768, 768×1024, 375×
 
 - Easy/Normal/Hard are strong casual club opponents. Hard is not Stockfish.
 - Lip-sync is volume-driven: it tracks the real amplitude of Piper's speech, not a phoneme-by-phoneme viseme solve. Pauses and louder syllables correspond to the visible jaw and mouth shapes.
-- The two bundled runtimes make the project about 183 MB on disk. The first boot compiles the ONNX voice, dresses the RGNM actor and builds the Three.js scene; a progress bar shows work and a 45-second watchdog reports any load failure.
+- The two bundled runtimes make the project about 183 MB on disk. The first boot compiles the ONNX voice, dresses the RGNM actor and builds the Three.js scene; a progress bar shows work and a 90-second watchdog reports slow/failed loads without cancelling them.
 - There is no game persistence or online multiplayer. In-progress games live in page memory.
 - The server binds `127.0.0.1`, checks the Host header, blocks path traversal, and sends a CSP that allows WebAssembly and blob workers but no external scripts beyond the pinned Three.js CDN and font CSS.
 - If you change `PORT`, the banner prints the new URL. Default is `8796`, clear of the existing DEADLOCK/Alba ports.

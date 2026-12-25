@@ -262,8 +262,8 @@
     if (!overlay || overlay.classList.contains('is-done')) return;
     overlay.classList.add('is-error');
     var text = document.getElementById('bootText');
-    if (text) text.textContent = 'Could not load. Check your connection, then reload.';
-  }, 45000);
+    if (text) text.textContent = 'Still loading… Check your connection if this takes much longer.';
+  }, 90000);
 </script>
 </body>
 </html>
